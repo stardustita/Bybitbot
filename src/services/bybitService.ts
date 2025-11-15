@@ -31,12 +31,18 @@ export class BybitService {
   constructor(config: BotConfig) {
     this.config = config;
 
+    // Inizializza il client REST API V5
+    // testnet: true  -> https://api-testnet.bybit.com
+    // testnet: false -> https://api.bybit.com
+    // Nota: Demo environment (https://api-demo.bybit.com) non supportato dal SDK
     this.client = new RestClientV5({
       key: config.bybit.apiKey,
       secret: config.bybit.apiSecret,
       testnet: config.bybit.testnet,
     });
 
+    // Inizializza il client WebSocket
+    // Nota: Demo environment NON supporta WebSocket (limitazione 2025)
     this.wsClient = new WebsocketClient({
       key: config.bybit.apiKey,
       secret: config.bybit.apiSecret,
@@ -44,8 +50,14 @@ export class BybitService {
       testnet: config.bybit.testnet,
     });
 
+    const environment = config.bybit.testnet ? 'TESTNET' : 'PRODUCTION';
+    const apiEndpoint = config.bybit.testnet
+      ? 'https://api-testnet.bybit.com'
+      : 'https://api.bybit.com';
+
     logger.info('Bybit Service inizializzato', {
-      testnet: config.bybit.testnet,
+      environment,
+      apiEndpoint,
       symbol: config.trading.symbol,
     });
   }

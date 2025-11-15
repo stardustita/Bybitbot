@@ -69,6 +69,7 @@ BYBIT_TESTNET=true
 
 ### Come ottenere le API Key di Bybit
 
+#### Per Testnet (Consigliato per iniziare)
 1. Registrati su [Bybit Testnet](https://testnet.bybit.com/)
 2. Vai su Account > API Management
 3. Crea una nuova API Key
@@ -77,6 +78,25 @@ BYBIT_TESTNET=true
    - Position Reading
    - Wallet Reading
 5. Copia API Key e Secret nel file `.env`
+6. Imposta `BYBIT_TESTNET=true` nel file `.env`
+
+#### Per Production (Solo dopo test su testnet!)
+1. Registrati su [Bybit](https://www.bybit.com/)
+2. Vai su Account > API Management
+3. Crea una nuova API Key
+4. Abilita SOLO i permessi necessari (NO Withdrawal)
+5. Copia API Key e Secret nel file `.env`
+6. Imposta `BYBIT_TESTNET=false` nel file `.env`
+
+#### Ambienti Bybit Disponibili
+
+| Ambiente | API Endpoint | WebSocket | Uso Consigliato |
+|----------|-------------|-----------|------------------|
+| **Testnet** | `api-testnet.bybit.com` | ✅ Supportato | Test e sviluppo |
+| **Demo** | `api-demo.bybit.com` | ❌ Non supportato | Limitato (non usato dal bot) |
+| **Production** | `api.bybit.com` | ✅ Supportato | Trading reale |
+
+**Nota**: Il bot usa il testnet per default. L'ambiente Demo di Bybit non supporta WebSocket e non è compatibile con il SDK usato dal bot.
 
 ## Utilizzo
 
@@ -144,10 +164,15 @@ Bybitbot/
 │   │   └── logger.ts          # Sistema di logging
 │   └── index.ts               # Bot principale
 ├── .env.example               # Template configurazione
+├── BYBIT_DEMO_API_GUIDE.md    # Guida completa API Bybit
 ├── package.json
 ├── tsconfig.json
 └── README.md
 ```
+
+## Documentazione API
+
+Per informazioni dettagliate sulle API Bybit (v5), autenticazione, endpoints, rate limits e best practices, consulta la [Guida Bybit Demo API](./BYBIT_DEMO_API_GUIDE.md).
 
 ## Logging
 
